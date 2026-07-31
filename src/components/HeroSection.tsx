@@ -5,43 +5,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import { config } from "@/content";
 import { FaHeart } from "react-icons/fa";
 
-let bgAudio: HTMLAudioElement | null = null;
 
 export default function HeroSection() {
   const [showMusicMsg, setShowMusicMsg] = useState(false);
   const [clickedHearts, setClickedHearts] = useState<Set<number>>(new Set());
 
-  const scrollToNext = () => {
+  const handleOpenHeart = () => {
     setShowMusicMsg(true);
     
-    if (typeof window !== 'undefined' && !bgAudio) {
-      try {
-        bgAudio = new Audio('/music/background.mp3');
-        bgAudio.loop = true;
-        bgAudio.volume = 0;
-        bgAudio.play().then(() => {
-          let vol = 0;
-          const fadeInterval = setInterval(() => {
-            if (vol < 0.5) {
-              vol += 0.05;
-              if (bgAudio) bgAudio.volume = Math.min(vol, 0.5);
-            } else {
-              clearInterval(fadeInterval);
-            }
-          }, 200);
-        }).catch(e => console.log("Audio playback prevented:", e));
-      } catch (e) {}
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event("play-bg-music"));
     }
 
+    // Keep the sweet message showing for 6 seconds without forcing a scroll
     setTimeout(() => {
-      const nextSection = document.getElementById("live-counter");
-      if (nextSection) {
-        nextSection.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
-      }
-      setTimeout(() => setShowMusicMsg(false), 1000);
-    }, 2000); // 2 second delay to read the message
+      setShowMusicMsg(false);
+    }, 6000); 
   };
 
   const handleHeartClick = (index: number) => {
@@ -119,7 +98,7 @@ export default function HeroSection() {
 
         <div className="relative">
           <motion.button
-            onClick={scrollToNext}
+            onClick={handleOpenHeart}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="px-8 py-4 bg-white/50 hover:bg-white/70 border border-white/60 rounded-full text-foreground font-medium shadow-lg backdrop-blur-md transition-colors flex items-center gap-2 relative z-10"

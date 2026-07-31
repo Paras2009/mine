@@ -7,33 +7,74 @@ import { FaPlay, FaPause, FaMusic } from "react-icons/fa";
 
 export default function BackgroundMusic() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const soundRef = useRef<Howl | null>(null);
+  const heroSoundRef = useRef<Howl | null>(null);
+  const bgmSoundRef = useRef<Howl | null>(null);
+  const activeTrackRef = useRef<'hero' | 'bgm'>('hero');
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
-    // Initialize Howler
-    soundRef.current = new Howl({
-      src: ["/music/song.mp3"], // Ensure a file exists here or provide instructions
+    // Initialize Hero Song (plays on first page)
+    heroSoundRef.current = new Howl({
+      src: ["/music/song.dat"], 
+      format: ["mp3"],
       loop: true,
       volume: 0.5,
-      onload: () => setIsLoaded(true),
-      onloaderror: () => {
-        console.warn("Music file not found at /music/song.mp3");
-      }
+      html5: true
     });
 
+    // Initialize General BGM (plays on rest of site)
+    bgmSoundRef.current = new Howl({
+      src: ["/music/bgm.dat"], 
+      format: ["mp3"],
+      loop: true,
+      volume: 0, // Starts silent
+      html5: true
+    });
+
+    const handlePlayEvent = () => {
+      if (!hasStartedRef.current) {
+        hasStartedRef.current = true;
+        heroSoundRef.current?.play();
+        bgmSoundRef.current?.play();
+        setIsPlaying(true);
+      }
+    };
+
+    const handleScroll = () => {
+      if (!hasStartedRef.current) return;
+      
+      const isPastHero = window.scrollY > window.innerHeight * 0.7;
+
+      if (isPastHero && activeTrackRef.current === 'hero') {
+        activeTrackRef.current = 'bgm';
+        heroSoundRef.current?.fade(0.5, 0, 1500);
+        bgmSoundRef.current?.fade(0, 0.5, 1500);
+      } else if (!isPastHero && activeTrackRef.current === 'bgm') {
+        activeTrackRef.current = 'hero';
+        bgmSoundRef.current?.fade(0.5, 0, 1500);
+        heroSoundRef.current?.fade(0, 0.5, 1500);
+      }
+    };
+
+    window.addEventListener("play-bg-music", handlePlayEvent);
+    window.addEventListener("scroll", handleScroll);
+
     return () => {
-      soundRef.current?.unload();
+      window.removeEventListener("play-bg-music", handlePlayEvent);
+      window.removeEventListener("scroll", handleScroll);
+      heroSoundRef.current?.unload();
+      bgmSoundRef.current?.unload();
     };
   }, []);
 
   const togglePlay = () => {
-    if (!soundRef.current) return;
-
     if (isPlaying) {
-      soundRef.current.pause();
+      heroSoundRef.current?.pause();
+      bgmSoundRef.current?.pause();
     } else {
-      soundRef.current.play();
+      if (!hasStartedRef.current) hasStartedRef.current = true;
+      heroSoundRef.current?.play();
+      bgmSoundRef.current?.play();
     }
     setIsPlaying(!isPlaying);
   };

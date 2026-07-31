@@ -110,28 +110,28 @@ export default function FinalSection() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.5, ease: "easeOut" }}
-              className="text-center flex flex-col items-center text-[#FDEEF5]"
+              className="text-center flex flex-col items-center text-[#FDEEF5] w-full max-w-4xl px-4"
             >
-              <h2 className="text-3xl md:text-5xl font-serif leading-relaxed mb-12 drop-shadow-lg max-w-3xl">
+              <h2 className="text-2xl md:text-4xl font-serif leading-relaxed mb-6 drop-shadow-lg">
                 {config.final.message1.split('\n').map((line, i) => (
-                  <span key={i} className="block mb-2">{line}</span>
+                  <span key={i} className="block mb-1">{line}</span>
                 ))}
-                <span className="block mt-4">{config.final.message2}</span>
+                <span className="block mt-2">{config.final.message2}</span>
               </h2>
 
               <motion.div 
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="mb-8"
+                className="mb-6"
               >
-                <FaHeart className="text-6xl text-pink-500 drop-shadow-[0_0_20px_rgba(236,72,153,0.8)]" />
+                <FaHeart className="text-5xl md:text-6xl text-pink-500 drop-shadow-[0_0_20px_rgba(236,72,153,0.8)]" />
               </motion.div>
 
-              <h1 className="text-5xl md:text-7xl font-accent text-gold drop-shadow-md mb-8">
+              <h1 className="text-4xl md:text-6xl font-accent text-gold drop-shadow-md mb-6">
                 {config.final.message3}
               </h1>
 
-              <p className="text-xl md:text-2xl font-serif text-white/80 whitespace-pre-line mb-12">
+              <p className="text-lg md:text-xl font-serif text-white/80 whitespace-pre-line mb-6">
                 {config.final.closing}
               </p>
 
@@ -139,9 +139,9 @@ export default function FinalSection() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 2, delay: 3 }}
-                className="text-[10px] md:text-xs font-sans tracking-widest text-pink-300/40 uppercase max-w-lg mx-auto leading-relaxed border border-pink-500/10 rounded-xl p-4 bg-pink-500/5 backdrop-blur-sm"
+                className="text-xs md:text-sm font-serif tracking-widest text-pink-300/80 max-w-lg mx-auto leading-relaxed border border-pink-500/20 rounded-xl p-4 bg-pink-500/10 backdrop-blur-md shadow-lg"
               >
-                I remember what I said in that voice note that day just was embarissed to admit it until now
+                I REMEMBER WHAT I SAID IN THAT VOICE NOTE THAT DAY JUST WAS EMBARISSED TO ADMIT IT UNTIL NOW
               </motion.p>
             </motion.div>
           )}

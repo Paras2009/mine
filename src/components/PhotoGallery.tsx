@@ -53,6 +53,26 @@ export default function PhotoGallery() {
               </div>
             </motion.div>
           ))}
+
+          {/* Locked Future Memory Frame */}
+          <motion.div
+            className="break-inside-avoid rounded-2xl overflow-hidden relative group bg-foreground/5 border-2 border-dashed border-foreground/20 flex flex-col items-center justify-center p-8 min-h-[350px] transition-all hover:bg-foreground/10"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: 0.8 }}
+          >
+            <motion.div 
+              className="text-6xl mb-6 opacity-60 filter grayscale"
+              animate={{ rotate: [-2, 2, -2] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              🔒
+            </motion.div>
+            <p className="text-center font-serif text-foreground/60 text-xl leading-relaxed">
+              Hoping to create many more beautiful memories with you...
+            </p>
+          </motion.div>
         </div>
       </div>
 
